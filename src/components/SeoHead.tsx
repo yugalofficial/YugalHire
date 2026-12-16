@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import type { Job } from '../types/yugalhire';
+import { getAppBasePath } from '../utils/deterministic';
 
 interface SeoHeadProps {
   title: string;
@@ -29,7 +30,11 @@ export function SeoHead({ title, description, canonicalPath, noIndex = false, jo
     setMetaTag('name', 'twitter:description', description);
     setMetaTag('name', 'robots', noIndex ? 'noindex, nofollow' : 'index, follow');
 
-    const canonicalHref = `${window.location.origin}${canonicalPath || window.location.pathname}`;
+    const basePrefix = getAppBasePath().replace(/\/+$/, '');
+    const resolvedPath = canonicalPath
+      ? `${basePrefix}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`
+      : window.location.pathname;
+    const canonicalHref = `${window.location.origin}${resolvedPath}`;
     setMetaTag('property', 'og:url', canonicalHref);
 
     let linkCanonical = document.querySelector('link[rel="canonical"]');

@@ -668,14 +668,43 @@ export function formatReadableDate(dateStr?: string): string {
   });
 }
 
+export function getAppBasePath(): string {
+  if (typeof window !== 'undefined' && !import.meta.env.DEV) {
+    try {
+      const scriptPathname = new URL(import.meta.url).pathname;
+      const assetsIdx = scriptPathname.lastIndexOf('/assets/');
+      if (assetsIdx !== -1) {
+        const prefix = pathnameNormalize(scriptPathname.slice(0, assetsIdx + 1));
+        return prefix;
+      }
+    } catch {
+      // ignore URL parsing errors
+    }
+  }
+  const envBase = import.meta.env.BASE_URL || '/';
+  if (envBase.startsWith('/')) {
+    return envBase.endsWith('/') ? envBase : `${envBase}/`;
+  }
+  return '/';
+}
+
+function pathnameNormalize(p: string): string {
+  const withLeading = p.startsWith('/') ? p : `/${p}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
+export function getRouterBasename(): string {
+  const base = getAppBasePath();
+  return base === '/' ? '/' : base.replace(/\/+$/, '');
+}
+
 export function resolvePublicAssetUrl(url?: string): string {
   if (!url) return '';
   if (/^(https?:\/\/|data:|blob:)/i.test(url)) return url;
-  const base = import.meta.env.BASE_URL || '/';
-  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
-  if (url.startsWith(normalizedBase)) return url;
-  if (url.startsWith('/src/assets/')) {
-    return `${normalizedBase}${url.slice(1)}`;
+  const normalizedBase = getAppBasePath();
+  if (normalizedBase !== '/' && url.startsWith(normalizedBase)) return url;
+  if (url.startsWith('./')) {
+    return `${normalizedBase}${url.slice(2)}`;
   }
   if (url.startsWith('/')) {
     return `${normalizedBase}${url.slice(1)}`;

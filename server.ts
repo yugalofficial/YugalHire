@@ -1068,6 +1068,24 @@ ${revision_instructions ? `ADMIN REVISION INSTRUCTIONS:\n${revision_instructions
     app.use(vite.middlewares);
   } else if (isProd) {
     const distDir = path.resolve(__dirname, 'dist');
+    app.use((req, res, next) => {
+      const assetsMarker = '/assets/';
+      const srcAssetsMarker = '/src/assets/';
+      const idxAssets = req.path.indexOf(assetsMarker);
+      const idxSrcAssets = req.path.indexOf(srcAssetsMarker);
+      if (idxSrcAssets > 0) {
+        const candidate = path.resolve(distDir, 'src/assets', req.path.slice(idxSrcAssets + srcAssetsMarker.length));
+        if (candidate.startsWith(path.resolve(distDir, 'src/assets')) && fs.existsSync(candidate)) {
+          return res.sendFile(candidate);
+        }
+      } else if (idxAssets > 0) {
+        const candidate = path.resolve(distDir, 'assets', req.path.slice(idxAssets + assetsMarker.length));
+        if (candidate.startsWith(path.resolve(distDir, 'assets')) && fs.existsSync(candidate)) {
+          return res.sendFile(candidate);
+        }
+      }
+      return next();
+    });
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));

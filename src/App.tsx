@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { getRouterBasename } from './utils/deterministic';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { SavedJobsProvider } from './context/SavedJobsContext';
@@ -50,7 +51,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider>
-        <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <BrowserRouter basename={getRouterBasename()}>
           <AuthProvider>
             <SavedJobsProvider>
               <PublicDataProvider>

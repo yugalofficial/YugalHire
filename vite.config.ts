@@ -5,15 +5,17 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 function normalizeBasePath(raw?: string): string {
-  const trimmed = (raw || '/').trim();
-  if (!trimmed || trimmed === '/') return '/';
+  const trimmed = (raw || '').trim();
+  if (!trimmed || trimmed === './' || trimmed === '.') return './';
+  if (trimmed === '/') return '/';
   const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
   return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
 }
 
 export default defineConfig(() => {
-  const basePath = normalizeBasePath(process.env.VITE_BASE_PATH);
-  const pathSegmentsToKeep = basePath.split('/').filter(Boolean).length;
+  const basePath = process.env.VITE_BASE_PATH ? normalizeBasePath(process.env.VITE_BASE_PATH) : './';
+  const pathSegmentsToKeep = basePath === './' ? 0 : basePath.split('/').filter(Boolean).length;
+  const robotsBase = basePath === './' ? '/' : basePath;
 
   return {
     base: basePath,
@@ -51,7 +53,7 @@ export default defineConfig(() => {
           // Prevent GitHub Pages Jekyll from ignoring _ files or asset folders
           fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
 
-          // Standard SPA 404 redirect so deep links (/jobs/..., /admin, /companies/...) work on GitHub Pages
+          // Standard SPA 404 redirect supporting project subpaths, user sites, and custom domains
           const html404 = `<!doctype html>
 <html lang="en">
   <head>
@@ -59,12 +61,27 @@ export default defineConfig(() => {
     <title>YugalHire — Redirecting...</title>
     <script>
       (function () {
-        var pathSegmentsToKeep = ${pathSegmentsToKeep};
+        var buildSegments = ${pathSegmentsToKeep};
         var l = window.location;
+        var knownRoutes = {
+          'latest-jobs': 1, 'categories': 1, 'internships': 1, 'freshers-jobs': 1,
+          'apprenticeships': 1, 'work-from-home': 1, 'government-jobs': 1, 'jobs': 1,
+          'saved-jobs': 1, 'companies': 1, 'career-resources': 1, 'about': 1,
+          'contact': 1, 'privacy-policy': 1, 'terms': 1, 'disclaimer': 1,
+          'editorial-policy': 1, 'admin': 1
+        };
+        var segments = l.pathname.slice(1).split('/').filter(Boolean);
+        var keep = buildSegments;
+        if (!l.hostname.endsWith('.github.io')) {
+          keep = 0;
+        } else if (keep === 0 && segments.length > 0 && !knownRoutes[segments[0]]) {
+          keep = 1;
+        }
+        var prefix = l.pathname.split('/').slice(0, 1 + keep).join('/');
+        var rest = l.pathname.slice(1).split('/').slice(keep).join('/').replace(/&/g, '~and~');
         l.replace(
           l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
-          l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +
-          l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
+          prefix + '/?/' + rest +
           (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
           l.hash
         );
@@ -78,10 +95,10 @@ export default defineConfig(() => {
 
           const robotsTxt = [
             'User-agent: *',
-            `Allow: ${basePath}`,
-            `Disallow: ${basePath}admin`,
-            `Disallow: ${basePath}admin/`,
-            `Disallow: ${basePath}api/`,
+            `Allow: ${robotsBase}`,
+            `Disallow: ${robotsBase}admin`,
+            `Disallow: ${robotsBase}admin/`,
+            `Disallow: ${robotsBase}api/`,
           ].join('\n');
           fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt);
         },

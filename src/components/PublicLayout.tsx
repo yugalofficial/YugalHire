@@ -4,6 +4,7 @@ import { Bookmark, Building2, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useSavedJobs } from '../context/SavedJobsContext';
 import { usePublicData } from '../context/PublicDataContext';
+import { getAppBasePath } from '../utils/deterministic';
 
 const PRIMARY_NAV = [
   { label: 'Latest Jobs', to: '/latest-jobs' },
@@ -412,7 +413,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
                   X (Twitter)
                 </a>
                 <span aria-hidden="true" className="text-slate-700">·</span>
-                <a href={`${import.meta.env.BASE_URL}sitemap.xml`} className="hover:text-white transition-colors">
+                <a href={`${getAppBasePath()}sitemap.xml`} className="hover:text-white transition-colors">
                   Sitemap
                 </a>
               </div>

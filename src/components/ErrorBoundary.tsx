@@ -1,4 +1,5 @@
 import React from 'react';
+import { getAppBasePath } from '../utils/deterministic';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -57,7 +58,7 @@ export class ErrorBoundary extends React.Component<
                 Reload page
               </button>
               <a
-                href="/"
+                href={getAppBasePath()}
                 className="px-4 py-2 text-sm font-medium text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
               >
                 Return to Home

@@ -40,23 +40,36 @@
         }
       }
     </script>
-    <script>
-      (function (l) {
-        if (l.search[1] === '/') {
-          var decoded = l.search
-            .slice(1)
-            .split('&')
-            .map(function (s) {
-              return s.replace(/~and~/g, '&');
-            })
-            .join('?');
-          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
-        }
-      })(window.location);
-    </script>
   </head>
   <body class="bg-[#F7F9FC] dark:bg-[#0B1220] text-[#101828] dark:text-slate-100 antialiased">
-    <div id="root"></div>
+    <div id="root">
+      <div
+        data-yh-boot="true"
+        style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,sans-serif;color:#101828;background:#F7F9FC;"
+      >
+        <div style="text-align:center;max-width:420px;">
+          <div style="font-size:20px;font-weight:700;letter-spacing:-0.02em;">YugalHire</div>
+          <p id="yh-boot-status" style="margin-top:8px;font-size:13px;color:#475467;">
+            Loading verified opportunities...
+          </p>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <div style="padding:24px;text-align:center;font-family:system-ui,sans-serif;">
+        YugalHire requires JavaScript to display live job and internship listings.
+      </div>
+    </noscript>
+    <script>
+      window.setTimeout(function () {
+        var boot = document.querySelector('[data-yh-boot="true"]');
+        var status = document.getElementById('yh-boot-status');
+        if (boot && status) {
+          status.innerHTML =
+            'Unable to load application scripts. If hosting on GitHub Pages, ensure Pages Source is set to <strong>GitHub Actions</strong> (deploying the built <code>dist</code> bundle).';
+        }
+      }, 6500);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
