@@ -1,0 +1,6 @@
+{
+  "name": "YugalHire",
+  "description": "AI-powered jobs, internships, apprenticeships, and career discovery platform with verified listings, company profiles, date-wise archives, and an enterprise two-agent editorial admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

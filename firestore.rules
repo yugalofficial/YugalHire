@@ -1,0 +1,386 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Safety Net: Global default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Read-only connection probe for startup Firestore connectivity validation
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // ==================== GLOBAL HELPERS ====================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'yugalofficial63@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidStringList(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || (val[0] is string && val[0].size() <= 1500));
+    }
+
+    function isSafeUrl(val) {
+      return val is string && val.size() >= 1 && val.size() <= 1500 && val.matches('^https?://.*');
+    }
+
+    function isOptionalSafeUrl(data, field, maxLen) {
+      return !(field in data) || data[field] == '' || (data[field] is string && data[field].size() <= maxLen && data[field].matches('^https?://.*'));
+    }
+
+    // ==================== VALIDATION BLUEPRINTS ====================
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'addedBy', 'createdAt']) &&
+        isValidId(data.uid) &&
+        isValidString(data.email, 3, 254) &&
+        isOptionalString(data, 'displayName', 120) &&
+        data.role in ['super_admin', 'editor', 'reviewer'] &&
+        isOptionalString(data, 'addedBy', 128) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCompany(data) {
+      return data.keys().hasAll(['id', 'name', 'slug', 'description', 'official_careers_url', 'created_at']) &&
+        data.keys().hasOnly(['id', 'name', 'slug', 'logo', 'brand_color', 'description', 'industry', 'headquarters', 'official_careers_url', 'created_at', 'updated_at']) &&
+        isValidId(data.id) &&
+        isValidString(data.name, 1, 140) &&
+        isValidString(data.slug, 1, 140) &&
+        data.slug.matches('^[a-z0-9\\-]+$') &&
+        isOptionalString(data, 'logo', 500) &&
+        isOptionalString(data, 'brand_color', 32) &&
+        isValidString(data.description, 1, 2000) &&
+        isOptionalString(data, 'industry', 120) &&
+        isOptionalString(data, 'headquarters', 160) &&
+        isSafeUrl(data.official_careers_url) &&
+        data.created_at is timestamp &&
+        (!('updated_at' in data) || data.updated_at is timestamp);
+    }
+
+    function isValidCategory(data) {
+      return data.keys().hasAll(['id', 'name', 'slug', 'created_at']) &&
+        data.keys().hasOnly(['id', 'name', 'slug', 'description', 'sort_order', 'created_at']) &&
+        isValidId(data.id) &&
+        isValidString(data.name, 1, 80) &&
+        isValidString(data.slug, 1, 80) &&
+        data.slug.matches('^[a-z0-9\\-]+$') &&
+        isOptionalString(data, 'description', 500) &&
+        (!('sort_order' in data) || data.sort_order is number) &&
+        data.created_at is timestamp;
+    }
+
+    function isValidList(val, maxItems) {
+      return val is list && val.size() <= maxItems;
+    }
+
+    function isValidJob(data) {
+      return data.keys().hasOnly([
+          'id', 'company_id', 'company_name', 'company_slug', 'company_logo',
+          'title', 'slug', 'location', 'job_type', 'category', 'work_mode',
+          'is_fresher_friendly', 'qualifications', 'graduation_year', 'experience',
+          'skills', 'salary', 'stipend', 'deadline', 'original_posted_at',
+          'received_at', 'summary', 'full_jd', 'responsibilities',
+          'eligibility_criteria', 'selection_process', 'documents_required',
+          'application_steps', 'apply_url', 'source_url', 'source_reference',
+          'raw_announcement', 'verification_status', 'active_status',
+          'workflow_status', 'is_published', 'submission_id', 'batch_id',
+          'dedupe_key', 'validation_issues', 'field_verification',
+          'last_verified_at', 'created_at', 'updated_at'
+        ]) &&
+        isValidId(data.company_id) &&
+        isValidString(data.company_name, 1, 140) &&
+        isValidString(data.company_slug, 1, 140) &&
+        isValidString(data.title, 2, 220) &&
+        isValidString(data.slug, 2, 220) &&
+        data.slug.matches('^[a-z0-9\\-]+$') &&
+        isValidString(data.location, 1, 200) &&
+        data.job_type in ['Full-Time', 'Internship', 'Apprenticeship', 'Contract', 'Part-Time'] &&
+        isValidString(data.category, 1, 80) &&
+        data.work_mode in ['On-Site', 'Hybrid', 'Remote', 'Not Specified'] &&
+        data.is_fresher_friendly is bool &&
+        isValidString(data.original_posted_at, 4, 40) &&
+        isValidString(data.received_at, 4, 64) &&
+        isSafeUrl(data.apply_url) &&
+        isSafeUrl(data.source_url) &&
+        data.verification_status in ['verified', 'partially_verified', 'needs_manual_review', 'source_unavailable', 'expired', 'rejected'] &&
+        data.active_status in ['active', 'closing_soon', 'expired', 'closed'] &&
+        data.workflow_status in ['queued', 'researching', 'researched', 'writing', 'pending_approval', 'approved', 'published', 'rejected', 'failed'] &&
+        data.is_published is bool &&
+        (!('summary' in data) || (data.summary is string && data.summary.size() <= 2000)) &&
+        (!('full_jd' in data) || (data.full_jd is string && data.full_jd.size() <= 25000)) &&
+        (!('raw_announcement' in data) || (data.raw_announcement is string && data.raw_announcement.size() <= 10000)) &&
+        (!('qualifications' in data) || isValidList(data.qualifications, 20)) &&
+        (!('skills' in data) || isValidList(data.skills, 30)) &&
+        (!('responsibilities' in data) || isValidList(data.responsibilities, 30)) &&
+        (!('eligibility_criteria' in data) || isValidList(data.eligibility_criteria, 30)) &&
+        (!('selection_process' in data) || isValidList(data.selection_process, 20)) &&
+        (!('documents_required' in data) || isValidList(data.documents_required, 20)) &&
+        (!('application_steps' in data) || isValidList(data.application_steps, 20)) &&
+        (!('validation_issues' in data) || isValidList(data.validation_issues, 30)) &&
+        (!('field_verification' in data) || data.field_verification is map) &&
+        data.created_at is timestamp &&
+        data.updated_at is timestamp;
+    }
+
+    function isValidSubmission(data) {
+      return data.keys().hasAll(['id', 'input_type', 'batch_id', 'submitted_by', 'status', 'created_at']) &&
+        data.keys().hasOnly(['id', 'input_type', 'raw_message', 'submitted_urls', 'batch_id', 'submitted_by', 'submitted_by_email', 'total_parsed', 'duplicates_skipped', 'status', 'created_at']) &&
+        isValidId(data.id) &&
+        data.input_type in ['whatsapp', 'urls', 'csv', 'google_sheets', 'manual'] &&
+        isOptionalString(data, 'raw_message', 40000) &&
+        (!('submitted_urls' in data) || isValidStringList(data.submitted_urls, 60)) &&
+        isValidString(data.batch_id, 1, 128) &&
+        isValidString(data.submitted_by, 1, 128) &&
+        isOptionalString(data, 'submitted_by_email', 254) &&
+        (!('total_parsed' in data) || data.total_parsed is number) &&
+        (!('duplicates_skipped' in data) || data.duplicates_skipped is number) &&
+        data.status in ['received', 'processing', 'completed', 'partial', 'paused', 'failed'] &&
+        data.created_at is timestamp;
+    }
+
+    function isValidAgentTask(data) {
+      return data.keys().hasAll(['id', 'job_id', 'agent_type', 'status', 'input_tokens', 'output_tokens', 'model', 'retry_count', 'created_at']) &&
+        data.keys().hasOnly(['id', 'job_id', 'batch_id', 'agent_type', 'status', 'input_tokens', 'output_tokens', 'model', 'provider', 'retry_count', 'error', 'result_summary', 'created_at', 'completed_at']) &&
+        isValidId(data.id) &&
+        isValidId(data.job_id) &&
+        isOptionalString(data, 'batch_id', 128) &&
+        data.agent_type in ['agent_1_researcher', 'agent_2_writer'] &&
+        data.status in ['queued', 'running', 'completed', 'failed', 'paused'] &&
+        data.input_tokens is number && data.input_tokens >= 0 &&
+        data.output_tokens is number && data.output_tokens >= 0 &&
+        isValidString(data.model, 1, 100) &&
+        isOptionalString(data, 'provider', 60) &&
+        data.retry_count is number && data.retry_count >= 0 &&
+        isOptionalString(data, 'error', 2000) &&
+        isOptionalString(data, 'result_summary', 4000) &&
+        data.created_at is timestamp &&
+        isOptionalString(data, 'completed_at', 64);
+    }
+
+    function isValidArticle(data) {
+      return data.keys().hasOnly([
+          'id', 'job_id', 'title', 'slug', 'meta_title', 'meta_description',
+          'html_content', 'original_html_content', 'tags', 'status',
+          'approved_by', 'approved_at', 'published_at', 'published_url',
+          'blogger_post_id', 'blogger_url', 'created_at', 'updated_at'
+        ]) &&
+        isValidId(data.job_id) &&
+        isValidString(data.title, 2, 220) &&
+        isValidString(data.slug, 2, 220) &&
+        data.slug.matches('^[a-z0-9\\-]+$') &&
+        isValidString(data.meta_title, 2, 120) &&
+        isValidString(data.meta_description, 2, 320) &&
+        isValidString(data.html_content, 10, 60000) &&
+        isOptionalString(data, 'original_html_content', 60000) &&
+        (!('tags' in data) || isValidList(data.tags, 20)) &&
+        data.status in ['draft', 'pending_approval', 'approved', 'published', 'rejected', 'unpublished'] &&
+        isOptionalSafeUrl(data, 'blogger_url', 500) &&
+        data.created_at is timestamp &&
+        data.updated_at is timestamp;
+    }
+
+    function isValidAiUsage(data) {
+      return data.keys().hasAll(['id', 'provider', 'model', 'agent_type', 'date', 'input_tokens', 'output_tokens', 'request_count', 'updated_at']) &&
+        data.keys().hasOnly(['id', 'provider', 'model', 'agent_type', 'date', 'input_tokens', 'output_tokens', 'request_count', 'updated_at']) &&
+        isValidId(data.id) &&
+        isValidString(data.provider, 1, 60) &&
+        isValidString(data.model, 1, 100) &&
+        data.agent_type in ['agent_1_researcher', 'agent_2_writer'] &&
+        isValidString(data.date, 8, 20) &&
+        data.input_tokens is number && data.input_tokens >= 0 &&
+        data.output_tokens is number && data.output_tokens >= 0 &&
+        data.request_count is number && data.request_count >= 0 &&
+        data.updated_at is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'admin_id', 'admin_email', 'action', 'resource_type', 'resource_id', 'timestamp']) &&
+        data.keys().hasOnly(['id', 'admin_id', 'admin_email', 'action', 'resource_type', 'resource_id', 'timestamp', 'metadata']) &&
+        isValidId(data.id) &&
+        data.admin_id == request.auth.uid &&
+        isValidString(data.admin_email, 3, 254) &&
+        isValidString(data.action, 2, 120) &&
+        isValidString(data.resource_type, 2, 80) &&
+        isValidString(data.resource_id, 1, 128) &&
+        data.timestamp == request.time &&
+        (!('metadata' in data) || data.metadata is map);
+    }
+
+    function isValidPlatformSettings(data) {
+      return data.keys().hasAll(['id', 'active_provider', 'agent_1_model', 'agent_2_model', 'daily_token_budget', 'per_job_token_budget', 'updated_at']) &&
+        data.keys().hasOnly([
+          'id', 'active_provider', 'agent_1_model', 'agent_2_model',
+          'daily_token_budget', 'per_job_token_budget', 'max_retries',
+          'batch_size_limit', 'queue_paused', 'auto_pause_on_quota',
+          'blogger_enabled', 'blogger_blog_id', 'updated_at'
+        ]) &&
+        isValidId(data.id) &&
+        isValidString(data.active_provider, 1, 60) &&
+        isValidString(data.agent_1_model, 1, 100) &&
+        isValidString(data.agent_2_model, 1, 100) &&
+        data.daily_token_budget is number && data.daily_token_budget >= 1000 &&
+        data.per_job_token_budget is number && data.per_job_token_budget >= 500 &&
+        (!('max_retries' in data) || (data.max_retries is number && data.max_retries >= 0 && data.max_retries <= 10)) &&
+        (!('batch_size_limit' in data) || (data.batch_size_limit is number && data.batch_size_limit >= 1 && data.batch_size_limit <= 200)) &&
+        (!('queue_paused' in data) || data.queue_paused is bool) &&
+        (!('auto_pause_on_quota' in data) || data.auto_pause_on_quota is bool) &&
+        (!('blogger_enabled' in data) || data.blogger_enabled is bool) &&
+        isOptionalString(data, 'blogger_blog_id', 128) &&
+        data.updated_at is timestamp;
+    }
+
+    function isValidCareerResource(data) {
+      return data.keys().hasAll(['id', 'title', 'slug', 'category', 'excerpt', 'content', 'published_at', 'is_published', 'created_at']) &&
+        data.keys().hasOnly(['id', 'title', 'slug', 'category', 'excerpt', 'content', 'read_time', 'image_url', 'published_at', 'is_published', 'created_at']) &&
+        isValidId(data.id) &&
+        isValidString(data.title, 2, 200) &&
+        isValidString(data.slug, 2, 200) &&
+        data.slug.matches('^[a-z0-9\\-]+$') &&
+        isValidString(data.category, 2, 80) &&
+        isValidString(data.excerpt, 10, 600) &&
+        isValidString(data.content, 20, 20000) &&
+        isOptionalString(data, 'read_time', 40) &&
+        isOptionalString(data, 'image_url', 500) &&
+        isValidString(data.published_at, 4, 40) &&
+        data.is_published is bool &&
+        data.created_at is timestamp;
+    }
+
+    // ==================== COLLECTION RULES ====================
+
+    // 1. Admins (PII isolated; Admin-only)
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(uid) && isValidAdminUser(incoming()) && incoming().uid == uid && incoming().createdAt == request.time && isAdmin();
+      allow update: if isValidId(uid) && isValidAdminUser(incoming()) && incoming().uid == existing().uid && incoming().createdAt == existing().createdAt && isAdmin();
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // 2. Companies (Public read; Admin write)
+    match /companies/{companyId} {
+      allow get: if isValidId(companyId);
+      allow list: if true;
+      allow create: if isValidId(companyId) && isValidCompany(incoming()) && incoming().id == companyId && incoming().created_at == request.time && isAdmin();
+      allow update: if isValidId(companyId) && isValidCompany(incoming()) && incoming().id == existing().id && incoming().created_at == existing().created_at && incoming().updated_at == request.time && isAdmin();
+      allow delete: if isValidId(companyId) && isAdmin();
+    }
+
+    // 3. Categories (Public read; Admin write)
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId);
+      allow list: if true;
+      allow create: if isValidId(categoryId) && isValidCategory(incoming()) && incoming().id == categoryId && incoming().created_at == request.time && isAdmin();
+      allow update: if isValidId(categoryId) && isValidCategory(incoming()) && incoming().id == existing().id && incoming().created_at == existing().created_at && isAdmin();
+      allow delete: if isValidId(categoryId) && isAdmin();
+    }
+
+    // 4. Jobs (Public may ONLY read published jobs; Admin has full CRUD)
+    match /jobs/{jobId} {
+      allow get: if isValidId(jobId) && (isAdmin() || (resource != null && existing().is_published == true));
+      allow list: if isAdmin() || resource.data.is_published == true;
+      allow create: if isValidId(jobId) && isValidJob(incoming()) && incoming().id == jobId && incoming().created_at == request.time && incoming().updated_at == request.time && isAdmin() && (exists(/databases/$(database)/documents/companies/$(incoming().company_id)) || existsAfter(/databases/$(database)/documents/companies/$(incoming().company_id)));
+      allow update: if isValidId(jobId) && isValidJob(incoming()) && incoming().id == existing().id && incoming().created_at == existing().created_at && incoming().updated_at == request.time && isAdmin();
+      allow delete: if isValidId(jobId) && isAdmin();
+    }
+
+    // 5. Articles (Public may ONLY read published articles; Admin has full CRUD)
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (isAdmin() || (resource != null && existing().status == 'published'));
+      allow list: if isAdmin() || resource.data.status == 'published';
+      allow create: if isValidId(articleId) && isValidArticle(incoming()) && incoming().id == articleId && incoming().created_at == request.time && incoming().updated_at == request.time && isAdmin() && (exists(/databases/$(database)/documents/jobs/$(incoming().job_id)) || existsAfter(/databases/$(database)/documents/jobs/$(incoming().job_id)));
+      allow update: if isValidId(articleId) && isValidArticle(incoming()) && incoming().id == existing().id && incoming().job_id == existing().job_id && incoming().created_at == existing().created_at && incoming().updated_at == request.time && isAdmin();
+      allow delete: if isValidId(articleId) && isAdmin();
+    }
+
+    // 6. Submissions (Private Admin-only)
+    match /submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(submissionId) && isValidSubmission(incoming()) && incoming().id == submissionId && incoming().submitted_by == request.auth.uid && incoming().created_at == request.time && isAdmin();
+      allow update: if isValidId(submissionId) && isValidSubmission(incoming()) && incoming().id == existing().id && incoming().submitted_by == existing().submitted_by && incoming().created_at == existing().created_at && isAdmin();
+      allow delete: if isValidId(submissionId) && isAdmin();
+    }
+
+    // 7. Agent Tasks (Private Admin-only)
+    match /agent_tasks/{taskId} {
+      allow get: if isValidId(taskId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(taskId) && isValidAgentTask(incoming()) && incoming().id == taskId && incoming().created_at == request.time && isAdmin();
+      allow update: if isValidId(taskId) && isValidAgentTask(incoming()) && incoming().id == existing().id && incoming().job_id == existing().job_id && incoming().created_at == existing().created_at && isAdmin();
+      allow delete: if isValidId(taskId) && isAdmin();
+    }
+
+    // 8. AI Usage Ledger (Private Admin-only)
+    match /ai_usage/{usageId} {
+      allow get: if isValidId(usageId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(usageId) && isValidAiUsage(incoming()) && incoming().id == usageId && incoming().updated_at == request.time && isAdmin();
+      allow update: if isValidId(usageId) && isValidAiUsage(incoming()) && incoming().id == existing().id && incoming().updated_at == request.time && isAdmin();
+      allow delete: if false;
+    }
+
+    // 9. Audit Logs (Private Admin-only, Append-only / Immutable)
+    match /audit_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isValidAuditLog(incoming()) && incoming().id == logId && isAdmin();
+      allow update, delete: if false;
+    }
+
+    // 10. Platform Settings (Private Admin-only)
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(settingId) && isValidPlatformSettings(incoming()) && incoming().id == settingId && incoming().updated_at == request.time && isAdmin();
+      allow update: if isValidId(settingId) && isValidPlatformSettings(incoming()) && incoming().id == existing().id && incoming().updated_at == request.time && isAdmin();
+      allow delete: if false;
+    }
+
+    // 11. Career Resources (Public may ONLY read published articles; Admin has full CRUD)
+    match /career_resources/{resourceId} {
+      allow get: if isValidId(resourceId) && (isAdmin() || (resource != null && existing().is_published == true));
+      allow list: if isAdmin() || resource.data.is_published == true;
+      allow create: if isValidId(resourceId) && isValidCareerResource(incoming()) && incoming().id == resourceId && incoming().created_at == request.time && isAdmin();
+      allow update: if isValidId(resourceId) && isValidCareerResource(incoming()) && incoming().id == existing().id && incoming().created_at == existing().created_at && isAdmin();
+      allow delete: if isValidId(resourceId) && isAdmin();
+    }
+  }
+}

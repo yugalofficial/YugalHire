@@ -1,0 +1,267 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* YugalHire Brand Palette Tokens */
+  --color-navy-950: #0B1220;
+  --color-navy-900: #101828;
+  --color-navy-800: #172033;
+  --color-navy-700: #25334F;
+
+  --color-surface-canvas: #F7F9FC;
+  --color-surface-card: #FFFFFF;
+  --color-surface-subtle: #F2F5FA;
+
+  --color-ink-primary: #101828;
+  --color-ink-secondary: #344054;
+  --color-ink-muted: #667085;
+  --color-border-subtle: #E4E7EC;
+  --color-border-strong: #D0D5DD;
+
+  --color-accent-500: #13B89A;
+  --color-accent-600: #0E967D;
+  --color-accent-700: #0B7A66;
+  --color-accent-soft: #E9FAF5;
+
+  /* Semantic Status Tokens */
+  --color-status-success: #0E967D;
+  --color-status-warning: #B45309;
+  --color-status-danger: #B42318;
+  --color-status-info: #1D4ED8;
+
+  /* Radii & Shadows */
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --shadow-card: 0 1px 2px 0 rgb(16 24 40 / 0.04);
+  --shadow-card-hover: 0 6px 18px -4px rgb(16 24 40 / 0.08), 0 2px 6px -2px rgb(16 24 40 / 0.04);
+  --shadow-popover: 0 12px 32px -6px rgb(16 24 40 / 0.14), 0 4px 10px -2px rgb(16 24 40 / 0.06);
+}
+
+:root {
+  --yh-bg: #F7F9FC;
+  --yh-surface: #FFFFFF;
+  --yh-surface-subtle: #F2F5FA;
+  --yh-ink: #101828;
+  --yh-ink-secondary: #344054;
+  --yh-ink-muted: #667085;
+  --yh-border: #E4E7EC;
+  --yh-accent: #13B89A;
+  --yh-accent-text: #0B7A66;
+  --yh-accent-soft: #E9FAF5;
+  --yh-header-h: 64px;
+  --yh-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --yh-duration-fast: 150ms;
+  --yh-duration-base: 200ms;
+  color-scheme: light;
+}
+
+.dark {
+  --yh-bg: #0B1220;
+  --yh-surface: #101828;
+  --yh-surface-subtle: #172033;
+  --yh-ink: #F8FAFC;
+  --yh-ink-secondary: #D0D5DD;
+  --yh-ink-muted: #98A2B3;
+  --yh-border: #232F46;
+  --yh-accent: #13B89A;
+  --yh-accent-text: #2DD4BF;
+  --yh-accent-soft: rgb(19 184 154 / 0.12);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--yh-ink);
+    background-color: var(--yh-bg);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--yh-bg);
+    color: var(--yh-ink);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Accessible keyboard focus rings across all interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #13B89A;
+    outline-offset: 2px;
+  }
+}
+
+/* Fluid editorial display scale */
+.yh-hero-title {
+  font-size: clamp(2.125rem, 3.8vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.yh-page-title {
+  font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.yh-section-title {
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+
+/* Subtle single-elevation card transition */
+.yh-card-interactive {
+  transition: transform var(--yh-duration-fast) var(--yh-ease),
+    box-shadow var(--yh-duration-fast) var(--yh-ease),
+    border-color var(--yh-duration-fast) var(--yh-ease);
+  box-shadow: var(--shadow-card);
+}
+
+.yh-card-interactive:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Editorial prose styling for Agent 2 semantic HTML job articles */
+.yugalhire-prose {
+  color: #344054;
+  font-size: 0.975rem;
+  line-height: 1.72;
+  max-width: 72ch;
+}
+
+.dark .yugalhire-prose {
+  color: #D0D5DD;
+}
+
+.yugalhire-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #101828;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #E4E7EC;
+}
+
+.dark .yugalhire-prose h2 {
+  color: #F8FAFC;
+  border-bottom-color: #232F46;
+}
+
+.yugalhire-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #172033;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.dark .yugalhire-prose h3 {
+  color: #F1F5F9;
+}
+
+.yugalhire-prose p {
+  margin-bottom: 1rem;
+}
+
+.yugalhire-prose ul,
+.yugalhire-prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.35rem;
+}
+
+.yugalhire-prose ul {
+  list-style-type: disc;
+}
+
+.yugalhire-prose ol {
+  list-style-type: decimal;
+}
+
+.yugalhire-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.yugalhire-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+.yugalhire-prose th,
+.yugalhire-prose td {
+  border: 1px solid #E4E7EC;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dark .yugalhire-prose th,
+.dark .yugalhire-prose td {
+  border-color: #232F46;
+}
+
+.yugalhire-prose th {
+  background-color: #F7F9FC;
+  font-weight: 600;
+  color: #101828;
+  width: 34%;
+}
+
+.dark .yugalhire-prose th {
+  background-color: #172033;
+  color: #F8FAFC;
+}
+
+.yugalhire-prose a {
+  color: #0B7A66;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark .yugalhire-prose a {
+  color: #2DD4BF;
+}
+
+.yugalhire-prose a:hover {
+  color: #101828;
+}
+
+.dark .yugalhire-prose a:hover {
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

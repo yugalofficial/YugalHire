@@ -1,0 +1,131 @@
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
+import { auth, BOOTSTRAPPED_ADMIN_EMAIL, googleProvider, testFirestoreConnection } from '../lib/firebase';
+
+interface AuthContextValue {
+  user: User | null;
+  authReady: boolean;
+  isAdmin: boolean;
+  adminRole: string | null;
+  verifyingAdmin: boolean;
+  authError: string | null;
+  signInWithGoogle: () => Promise<void>;
+  signOutUser: () => Promise<void>;
+  getIdToken: () => Promise<string>;
+}
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminRole, setAdminRole] = useState<string | null>(null);
+  const [verifyingAdmin, setVerifyingAdmin] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+
+  useEffect(() => {
+    void testFirestoreConnection();
+    const unsub = onAuthStateChanged(auth, async (nextUser) => {
+      setUser(nextUser);
+      setAuthError(null);
+
+      if (!nextUser) {
+        setIsAdmin(false);
+        setAdminRole(null);
+        setVerifyingAdmin(false);
+        setAuthReady(true);
+        return;
+      }
+
+      setVerifyingAdmin(true);
+      try {
+        const token = await nextUser.getIdToken();
+        const resp = await fetch('/api/admin/verify-session', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+        });
+        if (resp.ok) {
+          const data = (await resp.json()) as { authorized: boolean; role?: string };
+          setIsAdmin(Boolean(data.authorized));
+          setAdminRole(data.role || 'editor');
+        } else {
+          const errData = (await resp.json().catch(() => ({}))) as { error?: string };
+          setIsAdmin(false);
+          setAdminRole(null);
+          setAuthError(
+            errData.error ||
+              `Signed in as ${nextUser.email}, which is not authorized for the YugalHire Admin workspace.`
+          );
+        }
+      } catch (err) {
+        // Fallback check only if network momentarily dropped; server routes still verify cryptographically
+        const isBootstrapped =
+          nextUser.emailVerified &&
+          nextUser.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase();
+        setIsAdmin(Boolean(isBootstrapped));
+        setAdminRole(isBootstrapped ? 'super_admin' : null);
+        if (!isBootstrapped) {
+          setAuthError(err instanceof Error ? err.message : 'Unable to verify administrator session.');
+        }
+      } finally {
+        setVerifyingAdmin(false);
+        setAuthReady(true);
+      }
+    });
+
+    return () => unsub();
+  }, []);
+
+  const signInWithGoogle = useCallback(async () => {
+    setAuthError(null);
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Google Sign-In failed.';
+      setAuthError(msg);
+      throw err;
+    }
+  }, []);
+
+  const signOutUser = useCallback(async () => {
+    setAuthError(null);
+    await signOut(auth);
+    setIsAdmin(false);
+    setAdminRole(null);
+  }, []);
+
+  const getIdToken = useCallback(async (): Promise<string> => {
+    if (!auth.currentUser) {
+      throw new Error('Administrator sign-in required.');
+    }
+    return auth.currentUser.getIdToken();
+  }, []);
+
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        authReady,
+        isAdmin,
+        adminRole,
+        verifyingAdmin,
+        authError,
+        signInWithGoogle,
+        signOutUser,
+        getIdToken,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth(): AuthContextValue {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth must be used inside AuthProvider');
+  return ctx;
+}

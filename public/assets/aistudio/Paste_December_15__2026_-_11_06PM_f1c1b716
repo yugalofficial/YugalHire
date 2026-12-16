@@ -1,0 +1,1141 @@
+Worked for 47s
+
+### Build concept: YugalHire — AI-powered Jobs & Internships Portal
+
+I recommend building this as a complete job-discovery and publishing platform, not just a WhatsApp-to-Blogspot automation.
+
+The core idea is:
+
+WhatsApp job updates → Admin input → AI Agent 1 (JD extraction) → AI Agent 2 (article writing) → Verification → Admin approval → Automatic publishing → Live jobs portal.
+
+The platform should help freshers and graduates discover genuine, currently active jobs and internships, with company-wise pages, eligibility filters, complete job descriptions, and direct application links.
+
+### 1\. Brand identity and naming
+
+My strongest recommendation is:
+
+### Y
+
+### YugalHire
+
+CAREERS • JOBS • INTERNSHIPS
+
+### Your next opportunity starts here.
+
+Discover verified opportunities. Explore companies. Build your career.
+
+Freshers friendlyAI-poweredCompany-wise discovery
+
+Why YugalHire?
+
+* Yugal retains your personal brand identity.
+
+* Hire instantly communicates the employment purpose.
+
+* Short, memorable and easy to pronounce in India and internationally.
+
+* Can expand into a larger career platform.
+
+Other possible names:
+
+* YugalWorks
+
+* YugalCareers
+
+* YugalPath
+
+* YugalLaunch
+
+I would use YugalHire as the primary brand, subject to domain and trademark availability.
+
+### 2\. Complete automation architecture
+
+### Automated job publishing pipeline
+
+Admin job submission
+
+WhatsApp copy-paste • URLs • CSV • Google Sheets
+
+Intake & deduplication engine
+
+Extract URLs, normalize records, detect duplicates
+
+Agent 1 — JD Researcher
+
+* Opens official job URL.
+
+* Extracts complete JD.
+
+* Identifies company, position, location, dates and salary if available.
+
+* Extracts eligibility, experience, skills and conditions.
+
+* Identifies direct application URL.
+
+* Flags missing or unverifiable information.
+
+Agent 2 — Career Content Writer
+
+* Creates SEO-friendly articles.
+
+* Writes concise eligibility summaries.
+
+* Includes the complete JD.
+
+* Generates application instructions.
+
+* Adds official apply links and company information.
+
+* Produces structured HTML for publishing.
+
+Validation & quality control
+
+Broken links • Duplicate jobs • Missing criteria • Expired openings • Source verification
+
+Admin approval dashboard
+
+Preview • Edit • Reject • Approve • Schedule
+
+Automatic publication
+
+Website • Company pages • Category pages • Daily openings
+
+### 3\. Website: public-facing experience
+
+The design should resemble a premium global recruitment platform, with the polish of major technology-company career portals.
+
+### Homepage structure
+
+![Job Platform Landing Page UI Design by Ganta Venkata kousik on Dribbble](https://images.openai.com/static-rsc-4/6seRqZ5Whnb2sWeZjKX-KY2bAZw_clpxHhVsUhxMP5tfyZhJqjL2OUJCaak7KNiqGq3_-7rq7FZFfAeLG2NbH82QRo4HrIWtZMWM8jx8_lTwtGkqoO1abYF8ksLY9LuiNXzqNF6k1LGChEyfk_g8DXrW6PxAh1pURGQbK9EFJGoO1VskoXwlCq9dssToymjI?purpose=fullsize)
+
+A. Main navigation
+
+* Home
+
+* Latest Jobs
+
+* Internships
+
+* Freshers Jobs
+
+* Apprenticeships
+
+* Work From Home
+
+* Government Jobs
+
+* Companies
+
+* Eligibility Guide
+
+B. Homepage sections
+
+* Hero section with job search and category shortcuts.
+
+* Latest active openings.
+
+* Closing soon.
+
+* Top companies hiring.
+
+* Fresher-friendly opportunities.
+
+* Internships and apprenticeships.
+
+* Work-from-home opportunities.
+
+* Recently published opportunities.
+
+* Career resources and application guides.
+
+### Individual job article
+
+Every job must have its own SEO-friendly page with a consistent layout.
+
+![UX Implementation Engineer](https://images.openai.com/static-rsc-4/_Pt2A5NlLXwODDbNa3kIpv_JqDLaMXhMbTTP7Ke4omjjO5UYc0Q6nW4VonnT06dLyJLyR0Q0tb4gVKwR-2gV7XZCTPwBUffXy6hyrgbB2ECvM7cjvUBsT_vnxjTmyn8Y14ZDOtidzWL9wag5q8Wr5nqtxSnF2alOld7rDIJx5mTPFZsiHsleO9BtubCZPrAY?purpose=fullsize)
+
+Each article should contain:
+
+| Section           | Information                            |
+| ----------------- | -------------------------------------- |
+| Job overview      | Company, position, location, type      |
+| Important dates   | Posted date, deadline, last updated    |
+| Eligibility       | Degree, stream, graduation year        |
+| Experience        | Fresher / experienced / required years |
+| Skills            | Technical and non-technical skills     |
+| Salary            | Only when officially disclosed         |
+| Selection process | Tests, interviews, assessments         |
+| Job description   | Complete source-supported JD           |
+| Application steps | Numbered instructions                  |
+| Documents         | Required documents, if specified       |
+| Apply             | Direct official application link       |
+| Source            | Original company recruitment page      |
+
+The screenshot you shared provides a good example of the intake format: Genpact Apprentice, American Express Apprentice and Deloitte Analyst – Applied AI and Data Analytics. The platform should turn each of these into an independently searchable job record, rather than combining them into one article.
+
+### 4\. Company-wise pages
+
+Every company should automatically get a dedicated page.
+
+![Moscow court slaps Google with $20 decillion fine over Russian channel block on YouTube](https://images.openai.com/static-rsc-4/pkomsEf3ONuJw67Q2AGTazqkqx0SCbe28N5mo9IarOG1_dq-S-jXLl8cHFySmwbqAeZHOns29lvKED_yDNNkZAwzqRd3PCddHnFIQBzoL-k-j7CkkcTVvgeHJ85qgb-MXPwLicdADTWsHSa9pyjzYBu9PEDAMowqIDYtye7OdnMPv0YBqVQRrMtqkjrX7GTD?purpose=fullsize)
+
+Google Careers
+
+Latest jobs and internships
+
+![As 10 maiores empresas do mundo para investir na bolsa](https://images.openai.com/static-rsc-4/-croVNftLJR2H0UNNDh7gJF4l-gzod5HCTmoWI11Yand1HFrkymYJAzYTL1UYu-RpzR8RPzzXFlAQdZJPLu4EgjYRjA7cW1ZkeDetD3pS-hCG-MfhJQ4tW9qho3AcyqsnvOHGo3UUsp2c-8vxSz_30NAqROTw_UIjnmiXol0rFlztAQJRNhOthKYMSssJkjs?purpose=fullsize)
+
+Microsoft Careers
+
+Engineering and graduate roles
+
+![Deloitte launches Open Model Engineering practice](https://images.openai.com/static-rsc-4/Yve5oX6T_2nbkw5O5nHW2lYFEViPFSYmvqdyXPY0edRTJfPDMcswvosMjzn3C8ZWOzwmKec3UZCpSrC2X1cnPhU53czhGdiQVtxPpsEwYpEnm-fcrNrPHTvXi6aJZ2eGj4uxKVg4AnCZ52eQW0-MJd-dGXiZsbhmZpznhNnXyKHFPiARIK4OyfJHKAYWnbBG?purpose=fullsize)
+
+Deloitte Careers
+
+Analyst and technology roles
+
+![AmEx Makeathon 2024 | How I cracked American Express via Hackathon | AmEx Interview Experience | FTE Software Engineer | by Nandita Gupta | Medium](https://images.openai.com/static-rsc-4/KffscX8w1WMVEsbe6TG6qfUeYtW6lNHXHO-UhJ9vWDkJQECaTcAjz8iUniHVHOBa9E_Efwj2M3qdMmY33QsmDlc37pTe-X3dLaoO3NpiTkbQoAPT_HFEwSv73eLOhoYutFgYr5gZx3d3fOoz6fB8UiFxrzIbnoJANvx6sBynuCGB9iCU8K7Vlp9EDQLnb9MH?purpose=fullsize)
+
+American Express
+
+Apprenticeships and jobs
+
+Each company page should display:
+
+* Company introduction.
+
+* All active openings.
+
+* Internships and apprenticeships.
+
+* Fresher opportunities.
+
+* Location-wise openings.
+
+* Previously expired/closed jobs in a separate archive.
+
+* Official company career website.
+
+### 5\. Date-wise opportunity boards
+
+This is particularly important for SEO and repeat visitors.
+
+Recommended URL structure:
+
+```text
+/latest-jobs/
+  /2026/12/15/
+  /2026/12/16/
+  /2026/12/17/
+
+/companies/
+  /google/
+  /microsoft/
+  /deloitte/
+  /american-express/
+  /genpact/
+
+/categories/
+  /freshers/
+  /internships/
+  /apprenticeships/
+  /work-from-home/
+  /computer-science/
+  /off-campus/
+
+/jobs/
+  /company-position-location/
+```
+
+Use actual posting dates, not the date the admin happened to upload the WhatsApp message. Keep both dates in the database.
+
+### 6\. Two-agent AI system with daily free-token management
+
+The system should process every opening submitted by the admin in a batch.
+
+Daily processing control
+
+Quota-aware
+
+Agent 1
+
+### Extract
+
+JD research and structured data
+
+Agent 2
+
+### Write
+
+SEO article and application guide
+
+Daily batch workflow
+
+* Admin uploads 20–50 openings.
+
+* System creates a queue of unique jobs.
+
+* Agent 1 processes each job once.
+
+* Structured results are stored.
+
+* Agent 2 writes articles only for successfully extracted records.
+
+* Validator checks article completeness.
+
+* All completed articles enter the approval queue.
+
+* Admin approves or rejects individually or in bulk.
+
+### Agent 1: Job Researcher
+
+Its output must be structured JSON, not an informal paragraph.
+
+Example:
+
+```json
+{
+  "company": "American Express",
+  "role": "Apprentice",
+  "job_type": "Apprenticeship",
+  "location": "Not specified",
+  "qualification": [
+    "Bachelor's or Master's degree",
+    "Computer Science / IT / Engineering",
+    "Other technical discipline"
+  ],
+  "experience": "Not specified",
+  "eligibility": "Degree-program eligibility as stated in JD",
+  "skills": [],
+  "salary": null,
+  "last_date": null,
+  "selection_process": [],
+  "application_url": "OFFICIAL_URL",
+  "source_url": "OFFICIAL_SOURCE",
+  "verification_status": "needs_review"
+}
+```
+
+Important: Empty fields must remain unknown. The agent must never invent a salary, deadline, qualification, selection process or experience requirement.
+
+### Agent 2: Article Writer
+
+Agent 2 receives Agent 1's verified structured record and source material.
+
+Its output should contain:
+
+* SEO title.
+
+* Meta description.
+
+* URL slug.
+
+* Short opening summary.
+
+* Important highlights.
+
+* Eligibility criteria.
+
+* Detailed job description.
+
+* Selection process.
+
+* Application instructions.
+
+* Official apply button.
+
+* Disclaimer and source reference.
+
+* Relevant company and category tags.
+
+### Free AI usage strategy
+
+I recommend a provider-independent AI engine with Gemini as the initial model provider.
+
+| Task                | Processing method   |
+| ------------------- | ------------------- |
+| URL extraction      | Normal code first   |
+| Duplicate detection | Database matching   |
+| JD extraction       | Agent 1             |
+| Article writing     | Agent 2             |
+| Link validation     | HTTP checks         |
+| Expiry checks       | Scheduled code      |
+| Final quality check | Rules + optional AI |
+
+Use a daily token ledger:
+
+* Track input and output tokens separately.
+
+* Set configurable daily limits.
+
+* Use shorter prompts and structured outputs.
+
+* Cache extraction results.
+
+* Retry failed jobs only when necessary.
+
+* Pause the queue when the daily quota is exhausted.
+
+* Resume automatically when the next quota window allows it.
+
+* Allow switching to another configured provider.
+
+Free API access is subject to provider-specific quotas and rate limits; it is not an unlimited daily token supply. Zoppoz +1
+
+Critical: Never let the agents publish directly. The final publishing action must remain under admin control.
+
+### 7\. Secure admin dashboard
+
+![Cogni-HR - Smart HR SaaS Platform | Cognifyr](https://images.openai.com/static-rsc-4/I9-0EjrtK9uhM4EEuVusii9lPEwQb9HoEljEWzWkqNjg10PsbY_IrHpe5wCZazPx9tI3PrCOfA4lvKp9QMQUGiTZwJrMjpx3cXwYfJ4V5ySIB5Lla34Q0aB18V_1DmGD6UiZt4ITdQBGLaUZI0JkT9F9esqd33PCVvxHlbgpVuHjAbyHlLhMT9rENJv3_Ahk?purpose=fullsize)
+
+The admin dashboard should be a separate protected application area, not just a hidden page.
+
+Recommended route:
+
+`/admin/dashboard`
+
+### Dashboard modules
+
+| Module            | Function                                           |
+| ----------------- | -------------------------------------------------- |
+| Overview          | Total jobs, active jobs, drafts, pending approvals |
+| Add openings      | WhatsApp text, links, CSV, Sheets                  |
+| AI processing     | Agent status and batch progress                    |
+| Extraction review | Agent 1 structured output                          |
+| Article editor    | Agent 2 HTML preview and editing                   |
+| Approval queue    | Approve, reject, revise                            |
+| Published jobs    | Manage published content                           |
+| Companies         | Create and manage company pages                    |
+| Categories        | Manage job categories                              |
+| Expiry manager    | Close expired opportunities                        |
+| AI usage          | Daily token consumption and quotas                 |
+| Activity logs     | Admin and agent actions                            |
+| Settings          | Google sign-in, integrations, branding             |
+
+### Admin security requirements
+
+* Google Sign-In with an allowlisted admin email.
+
+* Backend-verified identity tokens.
+
+* Role-based access control.
+
+* Only authorized administrators can approve or publish.
+
+* Never rely on hiding the admin URL for security.
+
+* Server-side authorization on every sensitive operation.
+
+* Keep API keys in server-side secrets.
+
+* Rate limiting and audit logs.
+
+* Secure session handling.
+
+* No exposed AI or database credentials in frontend code.
+
+Use Firebase Authentication or Supabase Auth for Google authentication, with database-level access rules.
+
+### 8\. Recommended technology architecture
+
+I would build the actual portal as the primary product and use Blogger as an optional publishing integration.
+
+Why? Blogger can create, update and publish articles through its API, including saving posts as drafts. But a complete searchable job-board experience with company filters, active/expired status, admin workflows and structured records should have its own database. Google for Developers +2
+
+### Suggested technology stack
+
+![React Logo Vector PNG | Modern JavaScript UI Library Emblem | Atomic-inspired Frontend Framework Symbol | Minimal Cyan Tech Icon - freepng](https://images.openai.com/static-rsc-4/VmFM3OfzM5xwTWr67GuRW8oyxJEYyNn9MFbCwbnugeHjTucYq-hOyFbdo92xuiNL7ZVkskAWLrxAiEk5EhQ2UoOSf1ou3GQzuiIrcYHyCTB4ZnzAVUbWbhEpZEhQJvQI_bOY2aSGUf8iCduKdXoQ2y3jCiRvNqZBgL_i3PQxUNs0SjgXcOYQoxQy1CvGRtEc?purpose=fullsize)
+
+React / Next.js + TypeScript
+
+Responsive public portal and admin interface
+
+![Firebase color icon in PNG, SVG](https://images.openai.com/static-rsc-4/1u97b3iop-Z9hfY3SPN8JU5-Nc6GzMMjeQmq47l-dcQLLgB0DyNtk-jHx3A8pCE5yFnSe8amlwtZdWPNuDvxy6Bulf2yPSnb0nhcHYBmfNZZbk4XdgewepFlKvj8hEP_Gblear2i4Ouhllf2ntpDDkrdRKeBaOG1N85sRStX7C5lM_zSxK89-BnLWPADX8cK?purpose=fullsize)
+
+Firebase Authentication + Firestore
+
+Google sign-in, jobs database, access control
+
+![Gemini – Google’s AI Assistant for Smart Conversations & Productivity – Daidu.ai](https://images.openai.com/static-rsc-4/4EMzNAw4sD5PlwhUjFVysgEROU_E4Zaev-QO1NC6hXBxS9mNpvBFQslFDmKttlDUmrC7hXLeAfml77SwDEAj0DcdDzoKGpu-ucdQw7YocKjMzKh1-CH_zh_GLe6B7ZmEh9mM8lu76hAs-GUH1HhRa4F5jvscFAjt9d-u-CQ_yCSgzi-NHwQVZDMlxDRYajQG?purpose=fullsize)
+
+Gemini API
+
+Two-agent AI workflow and article generation
+
+![Google Sheets 2025 | Precios y opiniones del Software](https://images.openai.com/static-rsc-4/ifqAb7tiUX86mK9ucQPPLW3i7w5FhJXSzaGr1RxWsQMYnXHFbJOtzhTOJtqSCzcUoJOUoSpwcytZqZKfKtZ460fXBem7gsJwWstM-sMaBZcgGXtrkqAY7h6iZHSDDftqNDUB_mIRerMfsxisUAmb9q2LlJYvESee08vVup8vi9liCKtkhZUWthboe1oXK-iE?purpose=fullsize)
+
+Google Sheets + CSV
+
+Bulk input, export and operational backup
+
+![File:Google Apps Script.svg - Wikimedia Commons](https://images.openai.com/static-rsc-4/14PO10hZ7dxPt79ahttqGc_Ksn3_Fk6yNAbzFhYEh5CqspAVQmzYMErIhzxuZjQJk5XtC9YffXsWg5SYLumxoMzWl4G4nBPVshfdnoxA5hJkPed_ji6ercME0goRYalU7W67w6USHR0Og1JaJkHGy94OzIbkdxa7guo25vABdXvnFbl7zPFv13x0XkPo2sWz?purpose=fullsize)
+
+Cloud Functions / Apps Script
+
+Scheduled processing and integrations
+
+![File:Blogger.svg - Wikimedia Commons](https://images.openai.com/static-rsc-4/NbuO2xn0IlR8CnH-SFacZGXL2C42L2czYb76wyeEvBJ-k3Ucw8Golx74xZHoKx_8RFwLxR-QFqGtt6-f1-TUS1oq2ur-BFyLOMg0lrbJLpT4r17-r9Cv4J_kSeOlkLNWHJWUUVd3CwEmKnbfVYb4TewMKWyjT9p_QbzDM7Hj0WNstC8g7TSGAlXli2Qg_fQI?purpose=fullsize)
+
+Optional Blogger API
+
+Mirror approved articles to Blogspot
+
+One important distinction: Google Sheets is an intake/export tool, not the primary database. Firestore should hold the canonical job records, processing state, approval history and publishing references.
+
+For WhatsApp, initially support manual copy-paste, shared links, CSV and Google Sheets. Direct group-message ingestion should only be added through an authorized integration; don't build around unofficial WhatsApp Web scraping.
+
+### 9\. Master implementation prompt
+
+The following is designed to be given to a coding agent or development environment. It specifies the full product rather than just a landing page.
+
+# PROJECT: YUGALHIRE
+## AI-Powered Jobs, Internships & Career Discovery Platform
+
+### 1. Product Vision
+
+Build a production-ready, premium recruitment and career-discovery platform named **YugalHire**.
+
+Tagline: "Your next opportunity starts here."
+
+The platform should automatically transform job and internship announcements submitted by an administrator into structured, researched, SEO-optimized job articles through a two-agent AI workflow.
+
+The platform must have two independent experiences:
+
+1. Public-facing jobs and internships portal.
+2. Private, secure administrator dashboard.
+
+The product should take design and usability inspiration from leading multinational recruitment platforms and modern SaaS products. Do not copy any existing brand identity or website.
+
+### 2. Core Business Workflow
+
+Implement the complete workflow:
+
+Admin Submission → Input Parsing → Duplicate Detection → Agent 1 Research → Structured JD Extraction → Agent 2 Article Generation → Validation → Admin Review → Approval → Publication → Active Jobs Portal.
+
+No AI-generated article may be published without explicit admin approval.
+
+### 3. Public Website
+
+Create a fully responsive, SEO-friendly public website.
+
+Navigation:
+- Home
+- Latest Jobs
+- Internships
+- Freshers Jobs
+- Apprenticeships
+- Work From Home
+- Government Jobs
+- Companies
+- Career Resources
+
+Homepage:
+- Premium hero section with global job search.
+- Search by company, role, keyword, location and qualification.
+- Latest active openings.
+- Recently added jobs.
+- Closing soon opportunities.
+- Featured companies.
+- Freshers-friendly jobs.
+- Internship opportunities.
+- Apprenticeship opportunities.
+- Work-from-home opportunities.
+- Latest career articles.
+
+Job cards must show:
+- Company logo.
+- Company name.
+- Job title.
+- Location.
+- Employment type.
+- Experience requirement.
+- Minimum qualification.
+- Published date.
+- Application deadline, if available.
+- Active/closing/closed status.
+- View details action.
+
+Include pagination or efficient infinite loading, sorting, filters, empty states, loading skeletons and mobile-friendly search.
+
+### 4. Job Detail Article Template
+
+Every job must have a dedicated, SEO-optimized URL.
+
+Use a reusable article template containing:
+
+1. Job title and company identity.
+2. Brief opportunity summary.
+3. Important job information.
+4. Job location.
+5. Employment type.
+6. Educational qualification.
+7. Graduation year requirements.
+8. Experience requirements.
+9. Technical and non-technical skills.
+10. Complete job description.
+11. Responsibilities.
+12. Eligibility criteria.
+13. Salary/stipend, if officially disclosed.
+14. Selection procedure.
+15. Important dates.
+16. Documents required, if specified.
+17. Step-by-step application process.
+18. Direct official application link.
+19. Official source reference.
+20. Disclaimer and last-verified date.
+21. Related jobs.
+
+Never invent information missing from the official job description. Label unknown fields as Not Specified.
+
+Preserve the meaning and material details of the original job description. Do not silently remove important conditions.
+
+### 5. Company-Wise Pages
+
+Automatically create company profile pages when a new company is introduced.
+
+URL example:
+- /companies/google/
+- /companies/microsoft/
+- /companies/amazon/
+- /companies/deloitte/
+- /companies/genpact/
+- /companies/american-express/
+
+Each page should contain:
+- Company name and logo.
+- Short company introduction.
+- Official careers URL.
+- Current active openings.
+- Freshers jobs.
+- Internships.
+- Apprenticeships.
+- Location-based opportunities.
+- Expired opportunities in a separate archive.
+
+Use a reusable company template.
+
+### 6. Date-Wise Job Boards
+
+Create date-wise archives using actual job announcement dates.
+
+URL examples:
+- /latest-jobs/
+- /latest-jobs/2026/12/15/
+- /latest-jobs/2026/12/16/
+- /latest-jobs/2026/12/17/
+
+Store both:
+- Original job posting date.
+- Date received by the platform.
+
+Never substitute the intake date for the original announcement date.
+
+Provide chronological navigation, filters and archive pagination.
+
+### 7. Admin Dashboard
+
+Build a completely separate protected admin application.
+
+Route: /admin
+
+Use a modern SaaS dashboard design with sidebar navigation, responsive layouts, analytics cards and clear workflow states.
+
+Dashboard modules:
+
+A. Overview
+- Total jobs received.
+- Jobs successfully extracted.
+- Articles generated.
+- Pending approval.
+- Published openings.
+- Active openings.
+- Expired openings.
+- Failed processing tasks.
+- Daily AI token consumption.
+
+B. Add Jobs
+Support:
+- WhatsApp announcement copy-paste.
+- Single or multiple direct URLs.
+- CSV upload.
+- Google Sheets import.
+- Manual job entry.
+- Batch submission.
+
+C. AI Processing Queue
+- Display each submitted opening.
+- Show Agent 1 and Agent 2 statuses.
+- Show processing progress.
+- Show failures and retry options.
+- Allow pausing and resuming.
+- Prevent duplicate processing.
+
+D. Research Review
+Display Agent 1's extracted data in an editable structured form.
+
+E. Article Editor
+Display Agent 2's generated article.
+Provide rich text editing, HTML preview, SEO title, meta description, slug editing and source URL review.
+
+F. Approval Center
+- Approve.
+- Reject.
+- Request AI revision.
+- Edit manually.
+- Bulk approve selected records.
+- Bulk reject selected records.
+
+Bulk actions must still preserve individual audit records.
+
+G. Published Content
+- Edit published jobs.
+- Unpublish.
+- Update job status.
+- Mark as expired.
+- Restore an opening.
+- View published URL.
+
+H. Company and Category Management
+
+I. AI Usage and Settings
+- Daily token usage.
+- Model/provider configuration.
+- Configurable token budgets.
+- Processing history.
+- Error monitoring.
+
+J. Audit Logs
+Record who performed each sensitive action and when.
+
+### 8. AI AGENT 1: JOB RESEARCHER
+
+Create an independent research agent.
+
+Input:
+- Job announcement.
+- One or multiple official URLs.
+- Optional source message.
+
+Responsibilities:
+1. Parse announcement details.
+2. Identify individual openings.
+3. Open and inspect the official recruitment URL.
+4. Retrieve the available official job description.
+5. Extract complete eligibility requirements.
+6. Identify education, degree, stream and graduation year.
+7. Identify experience and skill requirements.
+8. Identify location and employment type.
+9. Extract salary/stipend when available.
+10. Extract application deadline when available.
+11. Extract selection process.
+12. Identify application instructions.
+13. Preserve the original apply URL.
+14. Record source references.
+15. Identify missing or conflicting details.
+16. Detect expired or unverifiable listings.
+
+Return structured JSON matching the database schema.
+
+Each extracted field should have a source or verification status wherever possible.
+
+If an official page is inaccessible, flag it for manual review. Never invent a job description from the announcement alone.
+
+### 9. AI AGENT 2: ARTICLE WRITER
+
+Input:
+- Agent 1's structured output.
+- Verified source content.
+- Original announcement.
+
+Responsibilities:
+1. Generate an accurate SEO-friendly title.
+2. Generate a meta description.
+3. Create a clean URL slug.
+4. Write a concise introduction.
+5. Create an opportunity highlights section.
+6. Write eligibility criteria.
+7. Present the complete job description.
+8. Format responsibilities and requirements.
+9. Create application instructions.
+10. Insert the official apply link.
+11. Add company and category tags.
+12. Generate clean semantic HTML.
+
+Article writing rules:
+- Professional editorial tone.
+- Clear and easy English.
+- No fake claims.
+- No fabricated salary or deadlines.
+- No misleading "guaranteed selection" claims.
+- No invented requirements.
+- Preserve all important source conditions.
+- Avoid keyword stuffing.
+- Use accessible HTML.
+- Never alter the original application URL.
+
+### 10. AI QUOTA AND COST CONTROL
+
+Design a provider-independent AI service.
+
+Start with Gemini API and allow future provider integrations.
+
+Implement:
+- Daily request counters.
+- Input/output token tracking.
+- Per-agent usage tracking.
+- Configurable daily budgets.
+- Per-job token budgets.
+- Maximum retries.
+- Rate-limit handling.
+- Exponential backoff.
+- Response caching.
+- Batch processing.
+- Queue pausing on quota exhaustion.
+- Automatic resumption when quota is available.
+- Provider failure fallback, if configured.
+
+Use inexpensive deterministic code for parsing, normalization, duplicate detection and URL validation before calling AI.
+
+Never assume that free API access is unlimited.
+
+Keep all API credentials on the backend.
+
+### 11. VALIDATION ENGINE
+
+Before approval, check:
+- Required company field.
+- Job title.
+- Official source URL.
+- Apply URL.
+- Qualification.
+- Job description availability.
+- Duplicate status.
+- Expiry status.
+- Article completeness.
+- Valid HTML.
+- SEO metadata.
+- Source consistency.
+
+Check links where technically possible. Distinguish a failed link check from a confirmed expired job.
+
+Use verification states:
+- Verified.
+- Partially Verified.
+- Needs Manual Review.
+- Source Unavailable.
+- Expired.
+- Rejected.
+
+### 12. DATABASE DESIGN
+
+Create collections/tables for:
+
+companies:
+- id
+- name
+- slug
+- logo
+- description
+- official_careers_url
+- created_at
+
+jobs:
+- id
+- company_id
+- title
+- slug
+- location
+- job_type
+- category
+- qualifications
+- graduation_year
+- experience
+- skills
+- salary
+- stipend
+- deadline
+- original_posted_at
+- received_at
+- full_jd
+- responsibilities
+- selection_process
+- application_steps
+- apply_url
+- source_url
+- verification_status
+- active_status
+- created_at
+- updated_at
+
+submissions:
+- id
+- input_type
+- raw_message
+- submitted_urls
+- batch_id
+- submitted_by
+- created_at
+
+agent_tasks:
+- id
+- job_id
+- agent_type
+- status
+- input_tokens
+- output_tokens
+- model
+- retry_count
+- error
+- result
+- created_at
+- completed_at
+
+articles:
+- id
+- job_id
+- title
+- slug
+- meta_title
+- meta_description
+- html_content
+- status
+- approved_by
+- approved_at
+- published_at
+- published_url
+- blogger_post_id
+
+ai_usage:
+- id
+- provider
+- model
+- agent_type
+- date
+- input_tokens
+- output_tokens
+- request_count
+
+audit_logs:
+- id
+- admin_id
+- action
+- resource_type
+- resource_id
+- timestamp
+- metadata
+
+Use appropriate indexes, uniqueness constraints and access-control rules.
+
+### 13. SECURITY
+
+Implement Google Sign-In with backend-verified authentication.
+
+- Admin allowlist.
+- Role-based access control.
+- Server-side authorization.
+- Secure session handling.
+- Database security rules.
+- Rate limiting.
+- Input validation.
+- Protection against XSS and malicious HTML.
+- Safe URL validation.
+- Secret management.
+- Audit logs.
+- No API keys in browser code.
+
+Public visitors must never have access to admin operations or private job-processing records.
+
+Only authorized administrators may approve and publish content.
+
+### 14. PUBLISHING INTEGRATION
+
+Create a publishing adapter.
+
+Primary:
+- Publish approved records to the YugalHire website database.
+
+Optional Blogger integration:
+- Connect through Blogger API v3.
+- Create approved articles as Blogger drafts.
+- Maintain post IDs and published URLs.
+- Publish only after approval.
+- Synchronize updates where supported.
+- Handle publishing failures without duplicating posts.
+
+Never make Blogger the only source of truth.
+
+### 15. SEO AND DISCOVERABILITY
+
+Implement:
+- Semantic HTML.
+- Canonical URLs.
+- XML sitemap.
+- Robots.txt.
+- Open Graph metadata.
+- Twitter/X metadata.
+- Breadcrumbs.
+- Internal company links.
+- Category landing pages.
+- Date-based archives.
+- JobPosting structured data only when its required properties and accuracy conditions are met.
+- Accurate published and expiry dates.
+- Appropriate noindex handling for private admin pages.
+
+Do not index drafts, private records or expired opportunities as active openings.
+
+### 16. DESIGN SYSTEM
+
+Visual direction:
+- Premium MNC-inspired identity.
+- Modern professional typography.
+- Restrained navy, white and subtle mint/teal accents.
+- Consistent spacing.
+- Clean card-based layouts.
+- Refined hover states.
+- Lightweight animations.
+- Accessible contrast.
+- Mobile-first responsiveness.
+- Professional company logos.
+- Consistent buttons and forms.
+- Excellent loading and error states.
+
+Avoid generic AI-generated website aesthetics, excessive gradients, oversized empty sections and unnecessary animations.
+
+The dashboard should feel like a polished enterprise SaaS product.
+
+### 17. OPERATIONAL REQUIREMENTS
+
+- Process multiple jobs independently.
+- Support batches of 20–50 records as a configurable initial target.
+- Never lose submitted records.
+- Use idempotent processing.
+- Maintain job-level and batch-level status.
+- Recover interrupted tasks.
+- Preserve raw source messages.
+- Track original and modified article content.
+- Provide CSV export.
+- Provide manual correction workflows.
+- Monitor scheduled expiry checks.
+- Support future scaling.
+
+### 18. DELIVERABLES
+
+Build and deliver:
+
+1. Complete public-facing website.
+2. Separate secure admin dashboard.
+3. Authentication system.
+4. Database and security rules.
+5. WhatsApp text, URL and CSV intake.
+6. Google Sheets integration.
+7. AI Agent 1.
+8. AI Agent 2.
+9. Daily token management.
+10. Validation engine.
+11. Approval workflow.
+12. Publishing engine.
+13. Company-wise pages.
+14. Date-wise archives.
+15. SEO infrastructure.
+16. Deployment documentation.
+17. Environment variable template.
+18. Admin setup guide.
+19. Testing and error-handling documentation.
+
+### FINAL IMPLEMENTATION INSTRUCTION
+
+Do not deliver a static prototype or a collection of disconnected UI screens.
+
+Implement the actual working end-to-end workflow with persistent storage, server-side processing, real authentication, configurable AI integration and functional admin controls.
+
+Start by establishing the architecture and database, then build the public website, admin dashboard, AI workflow, approval process and publishing integration.
+
+Test the complete journey using sample openings from Genpact, American Express and Deloitte.
+
+Ensure that every submitted opening can be traced from its original announcement to its final approved and published article.
+
+Prioritize accuracy, security, low operating costs, maintainability and excellent user experience.
+
+### 10\. Recommended launch roadmap
+
+Don't attempt all features in one deployment. Build in this order:
+
+| Phase | Deliverable                                  | Priority  |
+| ----- | -------------------------------------------- | --------- |
+| 1     | Brand, website, homepage, job detail pages   | Essential |
+| 2     | Secure admin dashboard and Google login      | Essential |
+| 3     | WhatsApp paste, URL and CSV intake           | Essential |
+| 4     | Agent 1 + Agent 2 automation                 | Essential |
+| 5     | Review, editing and approval system          | Essential |
+| 6     | Company pages and date-wise boards           | Essential |
+| 7     | SEO, expiry management and analytics         | High      |
+| 8     | Blogger integration and additional providers | Later     |
+
+### 11\. A few important product decisions
+
+My recommendations:
+
+* Primary website: YugalHire's own domain and database.
+
+* Blogspot: Optional automatic article mirror, not the primary portal.
+
+* AI: Gemini initially, with provider switching.
+
+* Input: WhatsApp copy-paste, direct links, CSV and Google Sheets.
+
+* Publishing: Always admin-approved.
+
+* Admin: Google authentication with a restricted allowlist.
+
+* Initial batch: 20–50 job records per batch, subject to quotas.
+
+* Expiry: Automatic checks with manual verification for uncertain cases.
+
+Useful technical documentation:
+
+* [Blogger API integration](https://developers.google.com/blogger/docs/3.0/using?utm_source=chatgpt.com)
+
+* [Create Blogger posts](https://developers.google.com/blogger/docs/3.0/reference/posts/insert?utm_source=chatgpt.com)
+
+* [Publish Blogger drafts](https://developers.google.com/blogger/docs/3.0/reference/posts/publish?utm_source=chatgpt.com)
+
+* [Gemini API rate limits](https://2.zoppoz.workers.dev/https/ai.google.dev/gemini-api/docs/rate-limits?utm_source=chatgpt.com)
+
+### 12\. Final branding and product structure
+
+### YugalHire
+
+JOBS. INTERNSHIPS. OPPORTUNITIES.
+
+### Find opportunities. Make your next move.
+
+A smarter way to discover your next career opportunity.
+
+Product ecosystem
+
+YugalHire Public
+
+Public
+
+Job discovery, company profiles, application guides and latest openings.
+
+YugalHire Admin
+
+Private
+
+Submission, AI agents, research, editing, approval, analytics and publishing.
+
+YugalHire Intelligence
+
+Automation
+
+AI research, article generation, validation and daily quota management.
+
+One decision before implementation: Do you want the final platform to operate as:
+
+* A. Independent website: YugalHire.com-style custom website with its own database; Blogspot integration optional.
+
+* B. Blogger-based: Existing Blogspot website remains the main public website, with a custom admin dashboard and AI automation connected to it.
+
+I strongly recommend A. It gives you much more control over company-wise search, filters, active job boards, user experience and future expansion.
