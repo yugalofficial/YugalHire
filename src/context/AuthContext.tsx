@@ -1,6 +1,12 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
-import { auth, BOOTSTRAPPED_ADMIN_EMAIL, googleProvider, testFirestoreConnection } from '../lib/firebase';
+import {
+  auth,
+  BOOTSTRAPPED_ADMIN_EMAIL,
+  googleProvider,
+  isFirebaseConfigured,
+  testFirestoreConnection,
+} from '../lib/firebase';
 
 interface AuthContextValue {
   user: User | null;
@@ -25,6 +31,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [authError, setAuthError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!isFirebaseConfigured || !auth) {
+      setIsAdmin(false);
+      setAdminRole(null);
+      setVerifyingAdmin(false);
+      setAuthReady(true);
+      return;
+    }
     void testFirestoreConnection();
     const unsub = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
@@ -96,6 +109,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signInWithGoogle = useCallback(async () => {
     setAuthError(null);
+    if (!isFirebaseConfigured || !auth) {
+      const msg =
+        'Firebase Web configuration is not set for this build. Configure VITE_FIREBASE_API_KEY and related VITE_FIREBASE_* values in GitHub Actions Secrets/Variables.';
+      setAuthError(msg);
+      throw new Error(msg);
+    }
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
@@ -107,13 +126,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOutUser = useCallback(async () => {
     setAuthError(null);
-    await signOut(auth);
+    if (auth) {
+      await signOut(auth);
+    }
     setIsAdmin(false);
     setAdminRole(null);
   }, []);
 
   const getIdToken = useCallback(async (): Promise<string> => {
-    if (!auth.currentUser) {
+    if (!auth?.currentUser) {
       throw new Error('Administrator sign-in required.');
     }
     return auth.currentUser.getIdToken();

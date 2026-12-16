@@ -6,6 +6,7 @@ import {
   INITIAL_COMPANIES,
   INITIAL_JOBS,
 } from '../data/seedData';
+import { isFirebaseConfigured } from '../lib/firebase';
 import {
   fetchCategories,
   fetchCompanies,
@@ -40,6 +41,15 @@ export function PublicDataProvider({ children }: { children: React.ReactNode }) 
   const loadData = useCallback(async () => {
     setLoading(true);
     setError(null);
+    if (!isFirebaseConfigured) {
+      setJobs(INITIAL_JOBS as Job[]);
+      setCompanies(INITIAL_COMPANIES as Company[]);
+      setCategories(INITIAL_CATEGORIES as Category[]);
+      setCareerResources(INITIAL_CAREER_RESOURCES as CareerResource[]);
+      setIsPreviewFallback(true);
+      setLoading(false);
+      return;
+    }
     try {
       const [dbJobs, dbCompanies, dbCategories, dbResources] = await Promise.all([
         fetchPublishedJobs(120),

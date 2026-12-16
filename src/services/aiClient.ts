@@ -5,7 +5,7 @@ import type { Job } from '../types/yugalhire';
 export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
 async function adminFetch<T>(url: string, body: Record<string, unknown>): Promise<T> {
-  if (!auth.currentUser) {
+  if (!auth?.currentUser) {
     throw new Error('Administrator authentication is required.');
   }
   const token = await auth.currentUser.getIdToken();

@@ -22,10 +22,19 @@ function loadFirebaseConfig(): FirebaseAppletConfig {
   const cfgPath = path.resolve(__dirname, 'firebase-applet-config.json');
   try {
     const raw = fs.readFileSync(cfgPath, 'utf-8');
-    return JSON.parse(raw) as FirebaseAppletConfig;
+    const parsed = JSON.parse(raw) as FirebaseAppletConfig;
+    if (parsed.projectId) return parsed;
   } catch {
-    return { projectId: '' };
+    // file may be gitignored in external deployments; fall back to env vars
   }
+  return {
+    projectId: (process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || '').trim(),
+    firestoreDatabaseId: (
+      process.env.FIREBASE_FIRESTORE_DATABASE_ID ||
+      process.env.VITE_FIREBASE_FIRESTORE_DATABASE_ID ||
+      ''
+    ).trim(),
+  };
 }
 
 const firebaseCfg = loadFirebaseConfig();
