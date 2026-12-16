@@ -86,6 +86,40 @@ export function AiUsageSettingsModule() {
           </button>
         </div>
 
+        { (form.agent_1_model !== 'gemini-3.5-flash-lite' || form.agent_2_model !== 'gemini-3.5-flash-lite') && (
+          <div className="p-3.5 rounded-lg bg-[#E9FAF5] border border-[#13B89A]/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-xs text-[#101828]">
+              <span className="font-semibold">Recommended Free-Tier Setup:</span> Switch both agents to{' '}
+              <code className="font-mono font-semibold">gemini-3.5-flash-lite</code> for higher requests-per-minute quota and fast, free-tier processing.
+            </div>
+            <button
+              type="button"
+              onClick={async () => {
+                if (!user) return;
+                const next = {
+                  ...form,
+                  agent_1_model: 'gemini-3.5-flash-lite',
+                  agent_2_model: 'gemini-3.5-flash-lite',
+                };
+                setForm(next);
+                setSaving(true);
+                try {
+                  await savePlatformSettings(next, user.uid, user.email || '');
+                  await refreshAll();
+                  notify('success', 'Switched both Agent 1 and Agent 2 to Gemini 3.5 Flash-Lite (Free Tier).');
+                } catch (err) {
+                  notify('error', err instanceof Error ? err.message : 'Failed to update models.');
+                } finally {
+                  setSaving(false);
+                }
+              }}
+              className="px-3.5 py-2 text-xs font-semibold text-white bg-[#0B7A66] hover:bg-[#0E967D] rounded-lg whitespace-nowrap shrink-0"
+            >
+              Use Gemini 3.5 Flash-Lite for Both
+            </button>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="text-xs font-semibold text-slate-700">Active AI Provider</label>
@@ -94,7 +128,7 @@ export function AiUsageSettingsModule() {
               onChange={(e) => setForm({ ...form, active_provider: e.target.value })}
               className="mt-1 w-full px-3 py-2 bg-[#F8FAFC] border border-slate-200 rounded-lg text-sm"
             >
-              <option value="gemini">Google Gemini (Primary)</option>
+              <option value="gemini">Google Gemini (Free Tier Default)</option>
             </select>
           </div>
           <div>
@@ -104,8 +138,8 @@ export function AiUsageSettingsModule() {
               onChange={(e) => setForm({ ...form, agent_1_model: e.target.value })}
               className="mt-1 w-full px-3 py-2 bg-[#F8FAFC] border border-slate-200 rounded-lg text-sm"
             >
-              <option value="gemini-4-hydrogen">gemini-4-hydrogen (Balanced Flash)</option>
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ultra-Low Cost)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Free Tier — High Quota)</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen (Balanced Flash — 5 RPM Free)</option>
             </select>
           </div>
           <div>
@@ -115,8 +149,8 @@ export function AiUsageSettingsModule() {
               onChange={(e) => setForm({ ...form, agent_2_model: e.target.value })}
               className="mt-1 w-full px-3 py-2 bg-[#F8FAFC] border border-slate-200 rounded-lg text-sm"
             >
-              <option value="gemini-4-hydrogen">gemini-4-hydrogen (Balanced Flash)</option>
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ultra-Low Cost)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Free Tier — High Quota)</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen (Balanced Flash — 5 RPM Free)</option>
             </select>
           </div>
           <div>

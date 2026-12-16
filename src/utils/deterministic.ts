@@ -667,3 +667,18 @@ export function formatReadableDate(dateStr?: string): string {
     timeZone: 'UTC',
   });
 }
+
+export function resolvePublicAssetUrl(url?: string): string {
+  if (!url) return '';
+  if (/^(https?:\/\/|data:|blob:)/i.test(url)) return url;
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  if (url.startsWith(normalizedBase)) return url;
+  if (url.startsWith('/src/assets/')) {
+    return `${normalizedBase}${url.slice(1)}`;
+  }
+  if (url.startsWith('/')) {
+    return `${normalizedBase}${url.slice(1)}`;
+  }
+  return `${normalizedBase}${url}`;
+}

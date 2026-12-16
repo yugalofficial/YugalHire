@@ -1,12 +1,16 @@
+import DOMPurify from 'dompurify';
 import { auth } from '../lib/firebase';
 import type { Job } from '../types/yugalhire';
+
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
 async function adminFetch<T>(url: string, body: Record<string, unknown>): Promise<T> {
   if (!auth.currentUser) {
     throw new Error('Administrator authentication is required.');
   }
   const token = await auth.currentUser.getIdToken();
-  const resp = await fetch(url, {
+  const targetUrl = `${API_BASE_URL}${url}`;
+  const resp = await fetch(targetUrl, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -14,8 +18,14 @@ async function adminFetch<T>(url: string, body: Record<string, unknown>): Promis
     },
     body: JSON.stringify(body),
   });
-  const data = (await resp.json().catch(() => ({}))) as T & { error?: string };
+  const isJson = (resp.headers.get('content-type') || '').includes('application/json');
+  const data = (isJson ? await resp.json().catch(() => ({})) : {}) as T & { error?: string };
   if (!resp.ok) {
+    if (!isJson && (resp.status === 404 || resp.status === 405)) {
+      throw new Error(
+        'Static hosting mode detected (no backend API at this origin). Configure VITE_API_BASE_URL to enable server-side AI agents on GitHub Pages.'
+      );
+    }
     throw new Error(data.error || `Server returned HTTP ${resp.status}`);
   }
   return data;
@@ -126,8 +136,22 @@ export async function fetchGoogleSheetCsv(sheetUrl: string): Promise<{ csvText: 
 }
 
 export async function sanitizeHtmlServer(html: string): Promise<string> {
-  const res = await adminFetch<{ sanitizedHtml: string }>('/api/admin/sanitize-html', { html });
-  return res.sanitizedHtml;
+  try {
+    const res = await adminFetch<{ sanitizedHtml: string }>('/api/admin/sanitize-html', { html });
+    return res.sanitizedHtml;
+  } catch (err) {
+    if (err instanceof Error && err.message.includes('Static hosting mode detected')) {
+      return DOMPurify.sanitize(html || '', {
+        ALLOWED_TAGS: [
+          'article', 'section', 'header', 'footer', 'h2', 'h3', 'h4', 'p', 'br', 'hr',
+          'ul', 'ol', 'li', 'strong', 'em', 'b', 'i', 'blockquote', 'table', 'thead',
+          'tbody', 'tr', 'th', 'td', 'a', 'span', 'div',
+        ],
+        ALLOWED_ATTR: ['href', 'target', 'rel', 'class'],
+      });
+    }
+    throw err;
+  }
 }
 
 export async function publishToBloggerAdapter(payload: {

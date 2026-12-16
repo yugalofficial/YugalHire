@@ -40,20 +40,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       setVerifyingAdmin(true);
       try {
+        const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
         const token = await nextUser.getIdToken();
-        const resp = await fetch('/api/admin/verify-session', {
+        const resp = await fetch(`${apiBase}/api/admin/verify-session`, {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${token}`,
             'Content-Type': 'application/json',
           },
         });
-        if (resp.ok) {
+        const isJson = (resp.headers.get('content-type') || '').includes('application/json');
+        if (resp.ok && isJson) {
           const data = (await resp.json()) as { authorized: boolean; role?: string };
           setIsAdmin(Boolean(data.authorized));
           setAdminRole(data.role || 'editor');
+        } else if (!isJson && (resp.status === 404 || resp.status === 405)) {
+          // Static hosting (e.g. GitHub Pages) without Express backend: Firestore security rules still verify admin claims
+          const isBootstrapped =
+            nextUser.emailVerified &&
+            nextUser.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase();
+          setIsAdmin(Boolean(isBootstrapped));
+          setAdminRole(isBootstrapped ? 'super_admin' : null);
+          if (!isBootstrapped) {
+            setAuthError(
+              `Signed in as ${nextUser.email}, which is not authorized for the YugalHire Admin workspace.`
+            );
+          }
         } else {
-          const errData = (await resp.json().catch(() => ({}))) as { error?: string };
+          const errData = (isJson ? await resp.json().catch(() => ({})) : {}) as { error?: string };
           setIsAdmin(false);
           setAdminRole(null);
           setAuthError(

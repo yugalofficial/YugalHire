@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { usePublicData } from '../../context/PublicDataContext';
 import { SeoHead } from '../../components/SeoHead';
-import { formatReadableDate } from '../../utils/deterministic';
+import { formatReadableDate, resolvePublicAssetUrl } from '../../utils/deterministic';
 
 export function CareerResourcesPage() {
   const { slug } = useParams<{ slug?: string }>();
@@ -55,7 +55,7 @@ export function CareerResourcesPage() {
           {article.image_url && (
             <div className="mt-8 aspect-[16/9] rounded-xl overflow-hidden border border-[#E4E7EC] dark:border-[#232F46] bg-[#F2F5FA] dark:bg-[#172033]">
               <img
-                src={article.image_url}
+                src={resolvePublicAssetUrl(article.image_url)}
                 alt={article.title}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
@@ -105,7 +105,7 @@ export function CareerResourcesPage() {
               <div className="aspect-[4/3] bg-[#F2F5FA] dark:bg-[#172033] overflow-hidden">
                 {article.image_url ? (
                   <img
-                    src={article.image_url}
+                    src={resolvePublicAssetUrl(article.image_url)}
                     alt={article.title}
                     loading="lazy"
                     referrerPolicy="no-referrer"

@@ -6,7 +6,7 @@ import { CompanyLogo } from '../../components/CompanyLogo';
 import { JobCard, JobCardSkeleton } from '../../components/JobCard';
 import { SeoHead } from '../../components/SeoHead';
 import { getDaysRemaining } from '../../components/VerificationIndicator';
-import { formatReadableDate } from '../../utils/deterministic';
+import { formatReadableDate, resolvePublicAssetUrl } from '../../utils/deterministic';
 
 const QUICK_SHORTCUTS = [
   { label: 'Freshers', to: '/categories/freshers-jobs' },
@@ -200,8 +200,8 @@ export function HomePage() {
 
       {/* Hero Section */}
       <section className="bg-white dark:bg-[#101828] border-b border-[#E4E7EC] dark:border-[#232F46]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             {/* Editorial Headline & Discovery Search */}
             <div className="lg:col-span-7 flex flex-col justify-center">
               <div className="text-xs font-semibold text-[#0B7A66] dark:text-[#2DD4BF] flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -298,18 +298,51 @@ export function HomePage() {
               </form>
 
               {/* Quick Category Shortcuts */}
-              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-                <span className="text-[#667085] dark:text-slate-400 font-medium">Quick tracks:</span>
+              <div className="mt-5 flex items-center gap-x-4 gap-y-2 text-xs overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+                <span className="text-[#667085] dark:text-slate-400 font-medium whitespace-nowrap shrink-0">
+                  Quick tracks:
+                </span>
                 {QUICK_SHORTCUTS.map((track) => (
                   <Link
                     key={track.to}
                     to={track.to}
-                    className="font-semibold text-[#344054] dark:text-slate-200 hover:text-[#0B7A66] dark:hover:text-[#2DD4BF] transition-colors whitespace-nowrap"
+                    className="font-semibold text-[#344054] dark:text-slate-200 hover:text-[#0B7A66] dark:hover:text-[#2DD4BF] transition-colors whitespace-nowrap shrink-0"
                   >
                     {track.label}
                   </Link>
                 ))}
               </div>
+
+              {/* Compact Mobile Spotlight Card (mirrors desktop right panel on <640px screens) */}
+              {activeJobs.length > 0 && (
+                <div className="sm:hidden mt-6 rounded-xl bg-[#101828] dark:bg-[#172033] border border-[#1D2939] p-4 space-y-2.5">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="font-semibold text-[#2DD4BF]">Direct Employer Verification</span>
+                    <Link to="/latest-jobs" className="text-slate-300 font-medium underline">
+                      Browse all
+                    </Link>
+                  </div>
+                  <div className="space-y-2">
+                    {activeJobs.slice(0, 2).map((item) => (
+                      <Link
+                        key={item.id}
+                        to={`/jobs/${item.slug}`}
+                        className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-white/6 border border-white/10"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-white truncate">{item.title}</div>
+                          <div className="text-[11px] text-slate-300 truncate">
+                            {item.company_name} · {item.location}
+                          </div>
+                        </div>
+                        <span className="text-[11px] font-semibold text-[#2DD4BF] whitespace-nowrap shrink-0">
+                          {item.job_type}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Restrained Abstract Geometric Brand Visual (Precision SVG — No Generic Stock Photos) */}
@@ -429,9 +462,9 @@ export function HomePage() {
       {/* Date-Wise Chronological Archive Strip */}
       {uniqueDates.length > 0 && (
         <section className="bg-[#F2F5FA] dark:bg-[#0E1626] border-b border-[#E4E7EC] dark:border-[#232F46]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#101828] dark:text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+            <div className="flex items-center gap-x-4 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#101828] dark:text-white whitespace-nowrap shrink-0">
                 <Calendar className="w-3.5 h-3.5 text-[#0B7A66] dark:text-[#2DD4BF]" />
                 Date-Wise Archive:
               </span>
@@ -441,7 +474,7 @@ export function HomePage() {
                   <Link
                     key={d}
                     to={`/latest-jobs/${y}/${m}/${day}`}
-                    className="text-[#475467] dark:text-slate-300 hover:text-[#0B7A66] dark:hover:text-[#2DD4BF] font-medium tabular-nums transition-colors"
+                    className="text-[#475467] dark:text-slate-300 hover:text-[#0B7A66] dark:hover:text-[#2DD4BF] font-medium tabular-nums transition-colors whitespace-nowrap shrink-0"
                   >
                     {formatReadableDate(d)}
                   </Link>
@@ -450,7 +483,7 @@ export function HomePage() {
             </div>
             <Link
               to="/latest-jobs"
-              className="font-semibold text-[#0B7A66] dark:text-[#2DD4BF] hover:underline whitespace-nowrap"
+              className="font-semibold text-[#0B7A66] dark:text-[#2DD4BF] hover:underline whitespace-nowrap self-start sm:self-auto"
             >
               Full chronological board →
             </Link>
@@ -459,7 +492,7 @@ export function HomePage() {
       )}
 
       {/* Main Discovery Sections */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-16 lg:space-y-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16 space-y-12 sm:space-y-16 lg:space-y-20">
         {/* 1. Latest Active Openings */}
         <section>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#E4E7EC] dark:border-[#232F46]">
@@ -750,7 +783,7 @@ export function HomePage() {
                 <div className="aspect-[4/3] bg-[#F2F5FA] dark:bg-[#172033] overflow-hidden">
                   {article.image_url ? (
                     <img
-                      src={article.image_url}
+                      src={resolvePublicAssetUrl(article.image_url)}
                       alt={article.title}
                       loading="lazy"
                       referrerPolicy="no-referrer"

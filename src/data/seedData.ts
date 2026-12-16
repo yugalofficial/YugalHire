@@ -7,16 +7,21 @@ import type {
   PlatformSettings,
 } from '../types/yugalhire';
 
-export const HERO_IMAGE_URL = '/src/assets/images/hero_corporate_atrium_1797356671508.jpg';
-export const CAREER_IMAGE_INTERVIEW = '/src/assets/images/career_interview_prep_1797356673384.jpg';
-export const CAREER_IMAGE_TECH = '/src/assets/images/career_tech_workspace_1797356672607.jpg';
-export const CAREER_IMAGE_CAMPUS = '/src/assets/images/career_campus_grads_1797356675112.jpg';
+import heroCorporateAtrium from '../assets/images/hero_corporate_atrium_1797356671508.jpg';
+import careerInterviewPrep from '../assets/images/career_interview_prep_1797356673384.jpg';
+import careerTechWorkspace from '../assets/images/career_tech_workspace_1797356672607.jpg';
+import careerCampusGrads from '../assets/images/career_campus_grads_1797356675112.jpg';
+
+export const HERO_IMAGE_URL = heroCorporateAtrium;
+export const CAREER_IMAGE_INTERVIEW = careerInterviewPrep;
+export const CAREER_IMAGE_TECH = careerTechWorkspace;
+export const CAREER_IMAGE_CAMPUS = careerCampusGrads;
 
 export const DEFAULT_PLATFORM_SETTINGS: PlatformSettings = {
   id: 'platform',
   active_provider: 'gemini',
-  agent_1_model: 'gemini-4-hydrogen',
-  agent_2_model: 'gemini-4-hydrogen',
+  agent_1_model: 'gemini-3.5-flash-lite',
+  agent_2_model: 'gemini-3.5-flash-lite',
   daily_token_budget: 250000,
   per_job_token_budget: 12000,
   max_retries: 2,

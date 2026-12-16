@@ -190,13 +190,13 @@ function sanitizeArticleHtml(html: string): string {
 
 // ==================== GEMINI AI CLIENT & QUOTA / CACHE ====================
 const ALLOWED_GEMINI_MODELS = new Set([
-  'gemini-4-hydrogen',
   'gemini-3.5-flash-lite',
+  'gemini-4-hydrogen',
 ]);
 
 function resolveSafeModel(requested?: string): string {
   if (requested && ALLOWED_GEMINI_MODELS.has(requested)) return requested;
-  return 'gemini-4-hydrogen';
+  return 'gemini-3.5-flash-lite';
 }
 
 function getGeminiClient(): GoogleGenAI {
@@ -550,10 +550,30 @@ async function startServer() {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '2mb' }));
 
-  // Basic security headers (iframe-compatible: no X-Frame-Options)
-  app.use((_req, res, next) => {
+  // Basic security headers (iframe-compatible: no X-Frame-Options) + optional CORS for GitHub Pages
+  const allowedCorsOrigins = new Set(
+    (process.env.ALLOWED_CORS_ORIGINS || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+  );
+  app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    const origin = req.headers.origin;
+    if (
+      origin &&
+      (allowedCorsOrigins.has(origin) ||
+        /^https:\/\/[a-z0-9-]+\.github\.io$/i.test(origin))
+    ) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      if (req.method === 'OPTIONS') {
+        return res.status(204).end();
+      }
+    }
     next();
   });
 

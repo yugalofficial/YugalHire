@@ -106,7 +106,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
 
       {/* Sticky 3-Zone Header */}
       <header className="sticky top-0 z-40 h-16 bg-white/95 dark:bg-[#101828]/95 backdrop-blur-md border-b border-[#E4E7EC] dark:border-[#232F46]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-3 sm:gap-6">
           {/* Zone 1: Clean Brand Wordmark */}
           <Link
             to="/"
@@ -374,7 +374,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 max-w-sm bg-[#101828] dark:bg-white text-white dark:text-[#101828] px-4 py-3 rounded-lg shadow-xl text-xs font-medium flex items-center gap-3"
+          className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 sm:max-w-sm bg-[#101828] dark:bg-white text-white dark:text-[#101828] px-4 py-3 rounded-lg shadow-xl text-xs font-medium flex items-center justify-between gap-3"
         >
           <span>{lastSavedMessage}</span>
           <Link
@@ -387,9 +387,9 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Institutional Footer */}
-      <footer className="bg-[#101828] text-slate-300 mt-20 border-t border-[#1D2939]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
+      <footer className="bg-[#101828] text-slate-300 mt-16 sm:mt-20 border-t border-[#1D2939]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 pb-10 border-b border-slate-800">
             <div className="lg:col-span-4">
               <Link to="/" className="inline-flex items-center gap-2.5 text-lg font-display font-bold text-white tracking-tight">
                 <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
@@ -412,7 +412,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
                   X (Twitter)
                 </a>
                 <span aria-hidden="true" className="text-slate-700">·</span>
-                <a href="/sitemap.xml" className="hover:text-white transition-colors">
+                <a href={`${import.meta.env.BASE_URL}sitemap.xml`} className="hover:text-white transition-colors">
                   Sitemap
                 </a>
               </div>

@@ -213,6 +213,22 @@
   font-size: 0.9rem;
 }
 
+@media (max-width: 640px) {
+  .yugalhire-prose table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .yugalhire-prose th,
 .yugalhire-prose td {
   border: 1px solid #E4E7EC;
